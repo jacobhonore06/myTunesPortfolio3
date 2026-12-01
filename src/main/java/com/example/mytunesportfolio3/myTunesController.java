@@ -223,8 +223,8 @@ public class myTunesController {
         volumeSlider.setValue(50);
         mediaControl = new MediaControl(playButton, timeSlider, pb, playTime, volumeSlider);
 
-        //File[] files = new File("C:\\Desktop\\Proggramering\\musik").listFiles((d, n) -> n.endsWith("*.mp3", "*.wav"));
-        File[] files = new File("/Users/jacobhonore/Library/CloudStorage/OneDrive-SyddanskErhvervsakademi 2/SCO1/Java/JavaFX/musik").listFiles((d, n) -> n.endsWith("*.mp3", "*.wav"));
+        //File[] files = new File("C:\\Desktop\\Proggramering\\musik").listFiles((d, n) -> n.endsWith(".mp3") || n.endsWith(".wav"));
+        File[] files = new File("/Users/jacobhonore/Library/CloudStorage/OneDrive-SyddanskErhvervsakademi 2/SCO1/Java/JavaFX/musik").listFiles((d, n) -> n.endsWith(".mp3") || n.endsWith(".wav"));
         mediaControl.setSongs(new ArrayList<>(Arrays.asList(files)));
     }
 }
