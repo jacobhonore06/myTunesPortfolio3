@@ -11,12 +11,16 @@ import javafx.scene.layout.VBox;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Optional;
 
 
 public class myTunesController {
 
-    AlleSange alleSange;
+    private AlleSange alleSange;
+    private MediaControl mediaControl;
 
     public ObservableList<Playlist> observablePlaylist = FXCollections.observableArrayList();
 
@@ -35,33 +39,23 @@ public class myTunesController {
 
     @FXML //Lav i controller?
     void nextSong(ActionEvent event) {
-
+        playingSong.setText(mediaControl.next());
     }
 
-    private MediaPlayer mediaPlayer;
     @FXML //Lav i controller?
     void playSong(ActionEvent event) {
-        try {
-            Media lyd = new Media(String.valueOf(getClass().getResource("sample-3s.mp3")));
-            mediaPlayer = new MediaPlayer(lyd);
-            mediaPlayer.seek(mediaPlayer.getStartTime());
-            mediaPlayer.play();
-            //welcomeText.setText("Afspiller nu :" + mediaPlayer.getMedia().getSource().toString());
-
-            
-
-        } catch (Exception e) {
-            System.out.println("Fejl: " + e.getMessage());
-        }
+        playingSong.setText(mediaControl.playPause());
     }
 
     @FXML //Lav i controller?
     void songBack(ActionEvent event) {
-
+        playingSong.setText(mediaControl.back());
     }
 
     @FXML
     private Slider volumeSlider;
+
+
 
 
     @FXML
@@ -215,15 +209,11 @@ public class myTunesController {
         //alleSange.indlaesMappe("C:\\Desktop\\Proggramering\\musik");
         alleSange.indlaesMappe("/Users/jacobhonore/Library/CloudStorage/OneDrive-SyddanskErhvervsakademi 2/SCO1/Java/JavaFX/musik");
 
-        volumeSlider.setMin(0);
-        volumeSlider.setMax(100);
-        volumeSlider.setValue(100);
+        volumeSlider.setValue(50);
+        mediaControl = new MediaControl(, volumeSlider);
 
-        volumeSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
-            if (mediaPlayer != null) {
-                mediaPlayer.setVolume(newValue.doubleValue() / 100);
-            }
-        });
-        
+        // sange fra en mappe (skift stien)
+        File[] files = new File("C:/musik").listFiles((d, n) -> n.endsWith(".mp3"));
+        mediaControl.setSongs(new ArrayList<>(Arrays.asList(files)));
     }
 }
