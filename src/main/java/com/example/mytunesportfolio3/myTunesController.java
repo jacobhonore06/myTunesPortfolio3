@@ -223,7 +223,6 @@ public class myTunesController {
         volumeSlider.setValue(50);
         mediaControl = new MediaControl(playButton, timeSlider, pb, playTime, volumeSlider);
 
-        // sange fra en mappe (skift stien)
         File[] files = new File("C:/musik").listFiles((d, n) -> n.endsWith(".mp3"));
         mediaControl.setSongs(new ArrayList<>(Arrays.asList(files)));
     }
