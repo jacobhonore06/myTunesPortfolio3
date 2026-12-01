@@ -47,6 +47,9 @@ public class myTunesController {
             mediaPlayer.seek(mediaPlayer.getStartTime());
             mediaPlayer.play();
             //welcomeText.setText("Afspiller nu :" + mediaPlayer.getMedia().getSource().toString());
+
+            
+
         } catch (Exception e) {
             System.out.println("Fejl: " + e.getMessage());
         }
@@ -140,7 +143,7 @@ public class myTunesController {
     private TableView<Sang> songsOnPlaylist;
 
     @FXML
-    private TableColumn<Sang, String> numberKolonne;
+    private TableColumn<Sang, Number> numberKolonne;
 
     @FXML
     private TableColumn<Sang, String> songKolonne;
@@ -172,9 +175,17 @@ public class myTunesController {
 
         if (svar.isPresent() && svar.get() == ButtonType.YES) {
             valgtPlaylist.getSangeListe().remove(valgtSang);
+            updateSongNumber(valgtPlaylist.getSangeListe());
         }
     }
 
+    public void updateSongNumber (ObservableList<Sang> sange) {
+        for (int i = 0; i < sange.size(); i++) {
+            sange.get(i).setNumber(i + 1);
+        }
+        songsOnPlaylist.refresh();
+        playlists.refresh();
+    }
 
     public void initialize () {
         nameKolonne.setCellValueFactory(new PropertyValueFactory<Playlist, String>("name"));
@@ -182,6 +193,8 @@ public class myTunesController {
         timeKolonne.setCellValueFactory(new PropertyValueFactory<Playlist, String>("time"));
         //numberKolonne.setCellValueFactory(new PropertyValueFactory<Sang, String>("number"));
         songKolonne.setCellValueFactory(new PropertyValueFactory<>("songTitle"));
+
+        numberKolonne.setCellValueFactory(new PropertyValueFactory<>("number"));
 
 
         Playlist p1 = new Playlist("Erik", 1, 30);
@@ -193,13 +206,14 @@ public class myTunesController {
         playlists.getSelectionModel().selectedItemProperty().addListener((obs, gammel, ny) -> {
             if (ny != null) {
                 songsOnPlaylist.setItems(ny.getSangeListe());
+                updateSongNumber(ny.getSangeListe());
             }
         });
 
-        alleSange = new AlleSange();
+        alleSange = new AlleSange(this);
         alleSange.setPlaylister(observablePlaylist);
-        alleSange.indlaesMappe("C:\\Desktop\\Proggramering\\musik");
-        //alleSange.indlaesMappe("/Users/jacobhonore/Library/CloudStorage/OneDrive-SyddanskErhvervsakademi 2/SCO1/Java/JavaFX/musik");
+        //alleSange.indlaesMappe("C:\\Desktop\\Proggramering\\musik");
+        alleSange.indlaesMappe("/Users/jacobhonore/Library/CloudStorage/OneDrive-SyddanskErhvervsakademi 2/SCO1/Java/JavaFX/musik");
 
         volumeSlider.setMin(0);
         volumeSlider.setMax(100);
@@ -210,7 +224,6 @@ public class myTunesController {
                 mediaPlayer.setVolume(newValue.doubleValue() / 100);
             }
         });
-
-
+        
     }
 }

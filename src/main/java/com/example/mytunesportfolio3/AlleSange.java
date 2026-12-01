@@ -26,6 +26,11 @@ public class AlleSange {
     public ObservableList<Sang> sangeListe = FXCollections.observableArrayList();
     private ArrayList<MediaPlayer> players = new ArrayList<>();
     private ObservableList<Playlist> playlister;
+    private myTunesController controller;
+
+    public AlleSange (myTunesController controller) {
+        this.controller = controller;
+    }
 
     public void setPlaylister(ObservableList<Playlist> playlister) {
         this.playlister = playlister;
@@ -142,6 +147,9 @@ public class AlleSange {
             Playlist p = valg.getValue();
             if (p != null) {
                 p.tilføjSongs(sang);
+                controller.updateSongNumber(p.getSangeListe());
+
+
             }
         }
     }
@@ -175,8 +183,8 @@ public class AlleSange {
         TextField fileName = new TextField();
         FileChooser fileChooser = new FileChooser();
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Sounds", "*.mp3", "*.wav"));
-        //File startmappe = new File("/Users/jacobhonore/Library/CloudStorage/OneDrive-SyddanskErhvervsakademi 2/SCO1/Java/JavaFX/musik");
-        File startmappe = new File("C:\\Desktop\\Proggramering\\musik");
+        File startmappe = new File("/Users/jacobhonore/Library/CloudStorage/OneDrive-SyddanskErhvervsakademi 2/SCO1/Java/JavaFX/musik");
+        //File startmappe = new File("C:\\Desktop\\Proggramering\\musik");
         if (startmappe.exists()) {
             fileChooser.setInitialDirectory(startmappe);
         }

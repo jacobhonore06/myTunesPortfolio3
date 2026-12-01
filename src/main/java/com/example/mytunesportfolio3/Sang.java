@@ -7,6 +7,7 @@ public class Sang {
     private String songGenre;
     private String songAlbum;
     private String fil;
+    private int number;
 
     public Sang (String songTitle1, String songArtist1, int songDuration1, String songGenre1, String songAlbum1) {
         this.songTitle = songTitle1;
@@ -14,6 +15,7 @@ public class Sang {
         this.songDuration = songDuration1;
         this.songGenre = songGenre1;
         this.songAlbum = songAlbum1;
+        this.number = number;
     }
 
     public String getSongTitle() {
@@ -59,5 +61,13 @@ public class Sang {
     }
     public void setFil(String f) {
         this.fil = f;
+    }
+
+    public int getNumber () {
+        return number;
+    }
+
+    public void setNumber (int number) {
+        this.number = number;
     }
 }
