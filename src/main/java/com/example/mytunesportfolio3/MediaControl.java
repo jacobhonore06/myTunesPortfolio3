@@ -33,7 +33,7 @@ public class MediaControl {
     private List<File> songs = new ArrayList<>();
     private int songIndex = 0;
 
-    public MediaControl(Button playButton,/* Slider timeSlider, ProgressBar pb, Label playTime,*/ Slider volumeSlider) {
+    public MediaControl(Button playButton, Slider timeSlider, ProgressBar pb, Label playTime, Slider volumeSlider) {
         this.playButton = playButton;
         this.timeSlider = timeSlider;
         this.pb = pb;

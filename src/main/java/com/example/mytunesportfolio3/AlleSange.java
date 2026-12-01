@@ -112,6 +112,7 @@ public class AlleSange {
             }
         });
 
+
         newSong.setOnAction(event -> {
             newSongDialog();
         });

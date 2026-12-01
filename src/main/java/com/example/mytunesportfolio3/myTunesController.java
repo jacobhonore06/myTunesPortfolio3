@@ -55,6 +55,17 @@ public class myTunesController {
     @FXML
     private Slider volumeSlider;
 
+    @FXML
+    private ProgressBar pb;
+
+    @FXML
+    private Button playButton;
+
+    @FXML
+    private Label playTime;
+
+    @FXML
+    private Slider timeSlider;
 
 
 
@@ -210,7 +221,7 @@ public class myTunesController {
         alleSange.indlaesMappe("/Users/jacobhonore/Library/CloudStorage/OneDrive-SyddanskErhvervsakademi 2/SCO1/Java/JavaFX/musik");
 
         volumeSlider.setValue(50);
-        mediaControl = new MediaControl(, volumeSlider);
+        mediaControl = new MediaControl(playButton, timeSlider, pb, playTime, volumeSlider);
 
         // sange fra en mappe (skift stien)
         File[] files = new File("C:/musik").listFiles((d, n) -> n.endsWith(".mp3"));
