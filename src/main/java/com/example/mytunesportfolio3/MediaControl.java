@@ -43,6 +43,8 @@ public class MediaControl {
 
         timeSlider.valueProperty().addListener(new InvalidationListener() {
             public void invalidated(Observable ov) {
+                if (duration == null || mp == null) return;
+
                 if (timeSlider.isValueChanging()) {
                     mp.seek(duration.multiply(timeSlider.getValue() / 100.0));
                 }
@@ -110,6 +112,7 @@ public class MediaControl {
         mp.setCycleCount(repeat ? MediaPlayer.INDEFINITE : 1);
         mp.setOnEndOfMedia(new Runnable() {
             public void run() {
+                if (repeat) return;
                 if (!repeat) {
                     playButton.setText(">");
                     stopRequested = true;

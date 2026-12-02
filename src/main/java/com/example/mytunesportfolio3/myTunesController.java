@@ -155,12 +155,32 @@ public class myTunesController {
 
     @FXML //lav i controller
     void songDown(ActionEvent event) {
-
+        moveSong(1);
     }
 
     @FXML //lav i controller
     void songUp(ActionEvent event) {
+        moveSong(-1);
+    }
 
+    public void moveSong (int offset) {
+        Playlist valgtPlaylist = playlists.getSelectionModel().getSelectedItem();
+        int i = songsOnPlaylist.getSelectionModel().getSelectedIndex();
+        if (valgtPlaylist == null || i < 0) {
+            return;
+        }
+
+        ObservableList<Sang> sange = valgtPlaylist.getSangeListe();
+        int j = i + offset;
+        if (j < 0 || j>=sange.size()) {
+            return;
+        }
+
+        Sang valgt = sange.remove(i);
+        sange.add(j, valgt);
+
+        updateSongNumber(sange);
+        songsOnPlaylist.requestFocus();
     }
 
     @FXML
