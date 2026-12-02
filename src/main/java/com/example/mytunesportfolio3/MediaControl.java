@@ -30,16 +30,18 @@ public class MediaControl {
     private ProgressBar pb;
     private Label playTime;
     private Slider volumeSlider;
+    public Label songLabel;
 
     private List<File> songs = new ArrayList<>();
     private int songIndex = 0;
 
-    public MediaControl(Button playButton, Slider timeSlider, ProgressBar pb, Label playTime, Slider volumeSlider) {
+    public MediaControl(Button playButton, Slider timeSlider, ProgressBar pb, Label playTime, Slider volumeSlider, Label songLabel) {
         this.playButton = playButton;
         this.timeSlider = timeSlider;
         this.pb = pb;
         this.playTime = playTime;
         this.volumeSlider = volumeSlider;
+        this.songLabel = songLabel;
 
         timeSlider.valueProperty().addListener(new InvalidationListener() {
             public void invalidated(Observable ov) {
@@ -113,12 +115,6 @@ public class MediaControl {
         mp.setOnEndOfMedia(new Runnable() {
             public void run() {
                 next();
-                /*if (repeat) return;
-                if (!repeat) {
-                    playButton.setText(">");
-                    stopRequested = true;
-                    atEndOfMedia = true;
-                }*/
             }
         });
     }
@@ -126,7 +122,9 @@ public class MediaControl {
     private String loadSong() {
         Media media = new Media(songs.get(songIndex).toURI().toString());
         setupPlayer(new MediaPlayer(media));
-        return songs.get(songIndex).getName();
+        String name = songs.get(songIndex).getName();
+        songLabel.setText(name);
+        return name;
     }
 
     public void setSongs(List<File> songs) {
@@ -134,8 +132,11 @@ public class MediaControl {
     }
 
     public String playPause() {
-        if (songs.isEmpty()) return "";
-        if (mp == null) loadSong();
+        if (mp == null) {
+            loadSong();
+            mp.play();
+            return songs.get(songIndex).getName();
+        }
 
         Status status = mp.getStatus();
 
@@ -190,6 +191,7 @@ public class MediaControl {
                         volumeSlider.setValue((int) Math.round(mp.getVolume()
                                 * 100));
                     }
+
                 }
             });
         }

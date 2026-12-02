@@ -213,6 +213,7 @@ public class myTunesController {
         songsOnPlaylist.refresh();
         playlists.refresh();
 
+
     }
 
     public void initialize () {
@@ -244,7 +245,8 @@ public class myTunesController {
         alleSange.indlaesMappe("/Users/jacobhonore/Library/CloudStorage/OneDrive-SyddanskErhvervsakademi 2/SCO1/Java/JavaFX/musik");
 
         volumeSlider.setValue(50);
-        mediaControl = new MediaControl(playButton, timeSlider, pb, playTime, volumeSlider);
+        mediaControl = new MediaControl(playButton, timeSlider, pb, playTime, volumeSlider, playingSong);
+        mediaControl.songLabel = playingSong;
 
         //File[] files = new File("C:\\Desktop\\Proggramering\\musik").listFiles((d, n) -> n.endsWith(".mp3") || n.endsWith(".wav"));
         File[] files = new File("/Users/jacobhonore/Library/CloudStorage/OneDrive-SyddanskErhvervsakademi 2/SCO1/Java/JavaFX/musik").listFiles((d, n) -> n.endsWith(".mp3") || n.endsWith(".wav"));

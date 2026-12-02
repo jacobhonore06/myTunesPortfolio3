@@ -148,7 +148,7 @@
             </HBox>
             <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0">
                <children>
-                  <Button mnemonicParsing="false" onAction="#songBack" prefHeight="35.0" prefWidth="35.0" style="-fx-background-radius: 50%;">
+                  <Button mnemonicParsing="false" onAction="#songBack" prefHeight="35.0" prefWidth="35.0" style="-fx-background-radius: 50%;" text="&lt;&lt;">
                      <HBox.margin>
                         <Insets top="7.5" />
                      </HBox.margin>
@@ -161,7 +161,7 @@
                         <Insets left="5.0" right="5.0" />
                      </HBox.margin>
                   </Button>
-                  <Button mnemonicParsing="false" onAction="#nextSong" prefHeight="35.0" prefWidth="35.0" style="-fx-background-radius: 50%;">
+                  <Button mnemonicParsing="false" onAction="#nextSong" prefHeight="35.0" prefWidth="35.0" style="-fx-background-radius: 50%;" text="&gt;&gt;">
                      <HBox.margin>
                         <Insets top="7.5" />
                      </HBox.margin>
