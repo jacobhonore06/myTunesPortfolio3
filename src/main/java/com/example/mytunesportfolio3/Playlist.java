@@ -3,9 +3,12 @@ package com.example.mytunesportfolio3;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
-public class Playlist {
+public class Playlist implements Serializable {
+    private static final long serialVersionUID = 2L;
+
     private String name;
     private int songs;
     private int time;

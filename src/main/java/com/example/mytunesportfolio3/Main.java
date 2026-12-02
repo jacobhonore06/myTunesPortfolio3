@@ -8,9 +8,11 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class Main extends Application {
+
+    FXMLLoader fxmlLoader;
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("myTunes.fxml"));
+        fxmlLoader = new FXMLLoader(Main.class.getResource("myTunes.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
         stage.setTitle("Hello!");
         stage.setScene(scene);
@@ -21,6 +23,8 @@ public class Main extends Application {
 
     @Override
     public void stop() throws IOException {
+        myTunesController mtc =fxmlLoader.getController();
+        mtc.skrivObjekter();
         System.out.println("Tak for i dag");
 
         //hvis nok tid slider og musikvisuliser

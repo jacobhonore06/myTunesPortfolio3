@@ -11,7 +11,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 
-import java.io.File;
+import java.io.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Optional;
@@ -249,5 +249,40 @@ public class myTunesController {
         //File[] files = new File("C:\\Desktop\\Proggramering\\musik").listFiles((d, n) -> n.endsWith(".mp3") || n.endsWith(".wav"));
         File[] files = new File("/Users/jacobhonore/Library/CloudStorage/OneDrive-SyddanskErhvervsakademi 2/SCO1/Java/JavaFX/musik").listFiles((d, n) -> n.endsWith(".mp3") || n.endsWith(".wav"));
         mediaControl.setSongs(new ArrayList<>(Arrays.asList(files)));
+    }
+
+    public void skrivObjekter() throws IOException {
+        FileOutputStream fileOutputStream = new FileOutputStream("mytunesfil.txt");
+        ObjectOutputStream objectOutputStream = new ObjectOutputStream(fileOutputStream);
+        objectOutputStream.writeInt(observablePlaylist.size());
+
+        for (Playlist k : observablePlaylist) {
+            objectOutputStream.writeObject(k);
+        }
+
+        System.out.println("Der er udskrevet "+observablePlaylist.size()+" poster.\n");
+        objectOutputStream.flush();
+        objectOutputStream.close();
+    }
+
+    public void læsObjekter() throws IOException, ClassNotFoundException {
+        FileInputStream fileInputStream = new FileInputStream("mytunesfil.txt");
+        ObjectInputStream objectInputStream = new ObjectInputStream(fileInputStream);
+        System.out.println("Personer læses ind:");
+        int antal = objectInputStream.readInt();
+
+        for (int i=0; i<antal; ++i) {
+            Playlist k = (Playlist) objectInputStream.readObject();
+            observablePlaylist.add(k);
+            System.out.println(k);
+            for(Sang p : k.getSange()) {
+                //dette er en midertidlig løsning, vi skal finde den rigtige liste endnu
+                //observableSange.add(p);
+                //p.setBillede();
+            }
+        }
+
+        System.out.println("Der er indlæst "+antal+" poster.\n");
+        objectInputStream.close();
     }
 }

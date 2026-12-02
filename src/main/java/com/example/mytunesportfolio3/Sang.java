@@ -1,6 +1,10 @@
 package com.example.mytunesportfolio3;
 
-public class Sang {
+import java.io.Serializable;
+
+public class Sang implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String songTitle;
     private String songArtist;
     private int songDuration;
