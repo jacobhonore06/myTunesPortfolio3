@@ -188,6 +188,8 @@ public class myTunesController {
         Playlist valgtPlaylist = playlists.getSelectionModel().getSelectedItem();
         Sang valgtSang = songsOnPlaylist.getSelectionModel().getSelectedItem();
 
+        
+
         if (valgtPlaylist == null || valgtSang == null) {
             return;
         }
@@ -210,6 +212,7 @@ public class myTunesController {
         }
         songsOnPlaylist.refresh();
         playlists.refresh();
+
     }
 
     public void initialize () {

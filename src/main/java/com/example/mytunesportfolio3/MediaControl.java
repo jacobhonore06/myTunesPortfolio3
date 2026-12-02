@@ -112,12 +112,13 @@ public class MediaControl {
         mp.setCycleCount(repeat ? MediaPlayer.INDEFINITE : 1);
         mp.setOnEndOfMedia(new Runnable() {
             public void run() {
-                if (repeat) return;
+                next();
+                /*if (repeat) return;
                 if (!repeat) {
                     playButton.setText(">");
                     stopRequested = true;
                     atEndOfMedia = true;
-                }
+                }*/
             }
         });
     }
@@ -133,6 +134,7 @@ public class MediaControl {
     }
 
     public String playPause() {
+        if (songs.isEmpty()) return "";
         if (mp == null) loadSong();
 
         Status status = mp.getStatus();
