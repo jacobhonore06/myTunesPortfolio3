@@ -88,7 +88,7 @@ public class MediaControl {
                 updateValues();
             }
         });
-
+//
         mp.setOnPlaying(new Runnable() {
             public void run() {
                 if (stopRequested) {
@@ -105,7 +105,7 @@ public class MediaControl {
                 playButton.setText(">");
             }
         });
-
+//
         mp.setOnReady(new Runnable() {
             public void run() {
                 duration = mp.getMedia().getDuration();
@@ -128,7 +128,7 @@ public class MediaControl {
         songLabel.setText(name);
         return name;
     }
-
+//
     public void setSongs(List<File> songs) {
         this.songs = songs;
     }
@@ -145,7 +145,7 @@ public class MediaControl {
         if (status == Status.UNKNOWN || status == Status.HALTED) {
             return songs.get(songIndex).getName();
         }
-
+//
         if (status == Status.PAUSED
                 || status == Status.READY
                 || status == Status.STOPPED) {
