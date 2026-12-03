@@ -202,7 +202,7 @@ public class MediaControl {
         songIndex++;
         if (songIndex >= songs.size()) songIndex = 0;
         String name = loadSong();
-        mp.play();
+        mp.setAutoPlay(true);
         return name;
     }
 
@@ -210,7 +210,7 @@ public class MediaControl {
         songIndex--;
         if (songIndex < 0) songIndex = songs.size() - 1;
         String name = loadSong();
-        mp.play();
+        mp.setAutoPlay(true);
         return name;
     }
 
