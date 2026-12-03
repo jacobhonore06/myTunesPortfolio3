@@ -225,11 +225,6 @@ public class myTunesController {
 
         numberKolonne.setCellValueFactory(new PropertyValueFactory<>("number"));
 
-
-        Playlist p1 = new Playlist("Erik", 1, 30);
-        p1.tilføjSange(new Sang("Erik", "Erik", 30, "self made", "SEA"));
-
-        observablePlaylist.add(p1);
         playlists.setItems(observablePlaylist);
 
         playlists.getSelectionModel().selectedItemProperty().addListener((obs, gammel, ny) -> {
@@ -241,16 +236,25 @@ public class myTunesController {
 
         alleSange = new AlleSange(this);
         alleSange.setPlaylister(observablePlaylist);
-        //alleSange.indlaesMappe("C:\\Desktop\\Proggramering\\musik");
-        alleSange.indlaesMappe("/Users/jacobhonore/Library/CloudStorage/OneDrive-SyddanskErhvervsakademi 2/SCO1/Java/JavaFX/musik");
+        alleSange.indlaesMappe("C:\\Desktop\\Proggramering\\musik");
+        //alleSange.indlaesMappe("/Users/jacobhonore/Library/CloudStorage/OneDrive-SyddanskErhvervsakademi 2/SCO1/Java/JavaFX/musik");
 
         volumeSlider.setValue(50);
         mediaControl = new MediaControl(playButton, timeSlider, pb, playTime, volumeSlider, playingSong);
         mediaControl.songLabel = playingSong;
 
-        //File[] files = new File("C:\\Desktop\\Proggramering\\musik").listFiles((d, n) -> n.endsWith(".mp3") || n.endsWith(".wav"));
-        File[] files = new File("/Users/jacobhonore/Library/CloudStorage/OneDrive-SyddanskErhvervsakademi 2/SCO1/Java/JavaFX/musik").listFiles((d, n) -> n.endsWith(".mp3") || n.endsWith(".wav"));
+        File[] files = new File("C:\\Desktop\\Proggramering\\musik").listFiles((d, n) -> n.endsWith(".mp3") || n.endsWith(".wav"));
+        //File[] files = new File("/Users/jacobhonore/Library/CloudStorage/OneDrive-SyddanskErhvervsakademi 2/SCO1/Java/JavaFX/musik").listFiles((d, n) -> n.endsWith(".mp3") || n.endsWith(".wav"));
         mediaControl.setSongs(new ArrayList<>(Arrays.asList(files)));
+
+        File fil = new File("mytunesfil.txt");
+        if (fil.exists()) {
+            try {
+                læsObjekter();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
     }
 
     public void skrivObjekter() throws IOException {
@@ -270,21 +274,18 @@ public class myTunesController {
     public void læsObjekter() throws IOException, ClassNotFoundException {
         FileInputStream fileInputStream = new FileInputStream("mytunesfil.txt");
         ObjectInputStream objectInputStream = new ObjectInputStream(fileInputStream);
-        System.out.println("Personer læses ind:");
+        System.out.println("Playlister læses ind:");
         int antal = objectInputStream.readInt();
 
-        for (int i=0; i<antal; ++i) {
+        observablePlaylist.clear();
+
+        for (int i = 0; i < antal; ++i) {
             Playlist k = (Playlist) objectInputStream.readObject();
             observablePlaylist.add(k);
             System.out.println(k);
-            for(Sang p : k.getSange()) {
-                //dette er en midertidlig løsning, vi skal finde den rigtige liste endnu
-                //observableSange.add(p);
-                //p.setBillede();
-            }
         }
 
-        System.out.println("Der er indlæst "+antal+" poster.\n");
+        System.out.println("Der er indlæst " + antal + " poster.\n");
         objectInputStream.close();
     }
 }
