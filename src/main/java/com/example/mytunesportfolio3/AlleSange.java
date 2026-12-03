@@ -184,8 +184,8 @@ public class AlleSange {
         TextField fileName = new TextField();
         FileChooser fileChooser = new FileChooser();
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Sounds", "*.mp3", "*.wav"));
-        File startmappe = new File("/Users/jacobhonore/Library/CloudStorage/OneDrive-SyddanskErhvervsakademi 2/SCO1/Java/JavaFX/musik");
-        //File startmappe = new File("C:\\Desktop\\Proggramering\\musik");
+        //File startmappe = new File("/Users/jacobhonore/Library/CloudStorage/OneDrive-SyddanskErhvervsakademi 2/SCO1/Java/JavaFX/musik");
+        File startmappe = new File("C:\\Desktop\\Proggramering\\musik");
         if (startmappe.exists()) {
             fileChooser.setInitialDirectory(startmappe);
         }
