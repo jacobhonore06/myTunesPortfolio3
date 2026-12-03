@@ -43,6 +43,8 @@ public class MediaControl {
         this.volumeSlider = volumeSlider;
         this.songLabel = songLabel;
 
+        playButton.setText(">");
+
         timeSlider.valueProperty().addListener(new InvalidationListener() {
             public void invalidated(Observable ov) {
                 if (duration == null || mp == null) return;
