@@ -241,6 +241,7 @@ public class myTunesController {
 
         volumeSlider.setValue(50);
         mediaControl = new MediaControl(playButton, timeSlider, pb, playTime, volumeSlider, playingSong);
+        mediaControl.setInfoControls(songCover);
         mediaControl.songLabel = playingSong;
 
         File[] files = new File("C:\\Desktop\\Proggramering\\musik").listFiles((d, n) -> n.endsWith(".mp3") || n.endsWith(".wav"));

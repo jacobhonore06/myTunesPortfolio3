@@ -5,10 +5,13 @@ import javafx.beans.InvalidationListener;
 import javafx.beans.Observable;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
+import javafx.collections.MapChangeListener;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.control.Slider;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.util.Duration;
@@ -32,8 +35,18 @@ public class MediaControl {
     private Slider volumeSlider;
     public Label songLabel;
 
+    private Label albumLabel;
+    private Label genreLabel;
+    private ImageView coverView;
+
     private List<File> songs = new ArrayList<>();
     private int songIndex = 0;
+
+    public void setInfoControls(/*Label albumLabel, Label genreLabel,*/ ImageView coverView) {
+        this.albumLabel = albumLabel;
+        this.genreLabel = genreLabel;
+        this.coverView = coverView;
+    }
 
     public MediaControl(Button playButton, Slider timeSlider, ProgressBar pb, Label playTime, Slider volumeSlider, Label songLabel) {
         this.playButton = playButton;
@@ -123,10 +136,35 @@ public class MediaControl {
 
     private String loadSong() {
         Media media = new Media(songs.get(songIndex).toURI().toString());
+        readMetadata(media);
         setupPlayer(new MediaPlayer(media));
         String name = songs.get(songIndex).getName();
         songLabel.setText(name);
         return name;
+    }
+
+    private void readMetadata(Media media) {
+        // ryd gammel info fra forrige sang
+        if (albumLabel != null) albumLabel.setText("");
+        if (genreLabel != null) genreLabel.setText("");
+        if (coverView != null) coverView.setImage(null);
+
+        media.getMetadata().addListener((MapChangeListener<String, Object>) change -> {
+            if (change.wasAdded()) {
+                showMetadata(change.getKey(), change.getValueAdded());
+            }
+        });
+
+        // hvis noget allerede er læst
+        media.getMetadata().forEach(this::showMetadata);
+    }
+
+    private void showMetadata(String key, Object value) {
+        Platform.runLater(() -> {
+            if (key.equals("album") && albumLabel != null) albumLabel.setText(value.toString());
+            if (key.equals("genre") && genreLabel != null) genreLabel.setText(value.toString());
+            if (key.equals("image") && coverView != null) coverView.setImage((Image) value);
+        });
     }
 //
     public void setSongs(List<File> songs) {
