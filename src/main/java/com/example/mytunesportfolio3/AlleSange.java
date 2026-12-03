@@ -149,8 +149,7 @@ public class AlleSange {
             if (p != null) {
                 p.tilføjSongs(sang);
                 controller.updateSongNumber(p.getSangeListe());
-
-
+                controller.playlists.refresh();
             }
         }
     }

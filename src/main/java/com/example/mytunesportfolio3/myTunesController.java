@@ -95,6 +95,7 @@ public class myTunesController {
         deletePlaylisten.setOnAction(event -> {
             try {
                 observablePlaylist.remove(playlists.getSelectionModel().getSelectedIndex());
+                songsOnPlaylist.setItems(FXCollections.observableArrayList());
             }
             catch (IndexOutOfBoundsException e) {
                 System.out.println("listen er tom");
@@ -212,8 +213,6 @@ public class myTunesController {
         }
         songsOnPlaylist.refresh();
         playlists.refresh();
-
-
     }
 
     public void initialize () {
@@ -231,6 +230,8 @@ public class myTunesController {
             if (ny != null) {
                 songsOnPlaylist.setItems(ny.getSangeListe());
                 updateSongNumber(ny.getSangeListe());
+            } else {
+                songsOnPlaylist.setItems(FXCollections.observableArrayList());  // tom tabel
             }
         });
 
