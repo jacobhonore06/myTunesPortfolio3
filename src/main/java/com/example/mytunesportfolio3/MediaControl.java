@@ -138,7 +138,7 @@ public class MediaControl {
         Media media = new Media(songs.get(songIndex).toURI().toString());
         readMetadata(media);
         setupPlayer(new MediaPlayer(media));
-        String name = songs.get(songIndex).getName();
+        String name = songs.get(songIndex).getName().replaceFirst("\\.[^.]+$", "");
         songLabel.setText(name);
         return name;
     }
@@ -175,13 +175,13 @@ public class MediaControl {
         if (mp == null) {
             loadSong();
             mp.play();
-            return songs.get(songIndex).getName();
+            return songs.get(songIndex).getName().replaceFirst("\\.[^.]+$", "");
         }
 
         Status status = mp.getStatus();
 
         if (status == Status.UNKNOWN || status == Status.HALTED) {
-            return songs.get(songIndex).getName();
+            return songs.get(songIndex).getName().replaceFirst("\\.[^.]+$", "");
         }
 //
         if (status == Status.PAUSED
@@ -195,7 +195,7 @@ public class MediaControl {
         } else {
             mp.pause();
         }
-        return songs.get(songIndex).getName();
+        return songs.get(songIndex).getName().replaceFirst("\\.[^.]+$", "");
     }
 
     public String next() {

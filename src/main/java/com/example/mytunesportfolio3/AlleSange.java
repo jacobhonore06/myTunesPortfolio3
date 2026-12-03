@@ -94,6 +94,8 @@ public class AlleSange {
 
         alleSange.setItems(sangeListe);
 
+        alleSange.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+
         deleteSang.setOnAction(event -> {
             Alert alert = new Alert(Alert.AlertType.WARNING,
                     "You cant undo this decision, do you understand that?!?",
@@ -118,9 +120,9 @@ public class AlleSange {
         });
 
         editSong.setOnAction(event -> {
-            Sang valgtSang = alleSange.getSelectionModel().getSelectedItem();
-            if (valgtSang == null) return;
-            addSongDialog(valgtSang);
+            ArrayList<Sang> valgteSange = new ArrayList<>(alleSange.getSelectionModel().getSelectedItems());
+            if (valgteSange.isEmpty()) return;
+            addSongDialog(valgteSange);
         });
 
         HBox hBox = new HBox(10, alleSangeSøg, søgKnap);
@@ -133,7 +135,7 @@ public class AlleSange {
         dialogVindue.show();
     }
 
-    public void addSongDialog(Sang sang) {
+    public void addSongDialog(ArrayList<Sang> sange) {
         Dialog<ButtonType> editSongDialog = new Dialog<>();
         editSongDialog.setTitle("Add song");
         editSongDialog.setHeaderText("Add song");
@@ -147,9 +149,11 @@ public class AlleSange {
         if (svar.isPresent() && svar.get() == ButtonType.OK) {
             Playlist p = valg.getValue();
             if (p != null) {
-                p.tilføjSongs(sang);
+                for (Sang s : sange) {
+                    p.tilføjSongs(s);
+                }
                 controller.updateSongNumber(p.getSangeListe());
-
+                controller.playlists.refresh();
 
             }
         }

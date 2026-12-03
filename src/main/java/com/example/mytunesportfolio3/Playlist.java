@@ -44,14 +44,23 @@ public class Playlist implements Serializable {
     }
 
     public String getSongs () {
-        return String.valueOf(songs);
+        //return String.valueOf(songs);
+        return String.valueOf(sange.size());
     }
     public void setSongs (int s) {
         this.songs = s;
     }
 
     public String getTime () {
-        return String.valueOf(time);
+        //return String.valueOf(time);
+        int total = 0;
+        for (Sang s : sange) {
+            total += s.getDurationSeconds();
+        }
+        int timer    = total / 3600;
+        int minutter = (total % 3600) / 60;
+        int sekunder = total % 60;
+        return String.format("%d:%02d:%02d", timer, minutter, sekunder);
     }
     public void setTime (int t) {
         this.time = t;

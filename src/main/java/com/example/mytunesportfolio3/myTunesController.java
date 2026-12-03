@@ -236,16 +236,16 @@ public class myTunesController {
 
         alleSange = new AlleSange(this);
         alleSange.setPlaylister(observablePlaylist);
-        alleSange.indlaesMappe("C:\\Desktop\\Proggramering\\musik");
-        //alleSange.indlaesMappe("/Users/jacobhonore/Library/CloudStorage/OneDrive-SyddanskErhvervsakademi 2/SCO1/Java/JavaFX/musik");
+        //alleSange.indlaesMappe("C:\\Desktop\\Proggramering\\musik");
+        alleSange.indlaesMappe("/Users/jacobhonore/Library/CloudStorage/OneDrive-SyddanskErhvervsakademi 2/SCO1/Java/JavaFX/musik");
 
-        volumeSlider.setValue(50);
+        volumeSlider.setValue(100);
         mediaControl = new MediaControl(playButton, timeSlider, pb, playTime, volumeSlider, playingSong);
         mediaControl.setInfoControls(songCover);
         mediaControl.songLabel = playingSong;
 
-        File[] files = new File("C:\\Desktop\\Proggramering\\musik").listFiles((d, n) -> n.endsWith(".mp3") || n.endsWith(".wav"));
-        //File[] files = new File("/Users/jacobhonore/Library/CloudStorage/OneDrive-SyddanskErhvervsakademi 2/SCO1/Java/JavaFX/musik").listFiles((d, n) -> n.endsWith(".mp3") || n.endsWith(".wav"));
+        //File[] files = new File("C:\\Desktop\\Proggramering\\musik").listFiles((d, n) -> n.endsWith(".mp3") || n.endsWith(".wav"));
+        File[] files = new File("/Users/jacobhonore/Library/CloudStorage/OneDrive-SyddanskErhvervsakademi 2/SCO1/Java/JavaFX/musik").listFiles((d, n) -> n.endsWith(".mp3") || n.endsWith(".wav"));
         mediaControl.setSongs(new ArrayList<>(Arrays.asList(files)));
 
         File fil = new File("mytunesfil.txt");

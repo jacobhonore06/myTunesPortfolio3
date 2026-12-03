@@ -46,6 +46,10 @@ public class Sang implements Serializable {
         this.songDuration = sd;
     }
 
+    public int getDurationSeconds() {
+        return songDuration;
+    }
+
     public String getSongGenre () {
         return songGenre;
     }
