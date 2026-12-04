@@ -39,7 +39,7 @@
                         <Insets right="5.0" top="25.0" />
                      </HBox.margin>
                   </TextField>
-                  <Button mnemonicParsing="false" onAction="#searchIcon" prefHeight="26.0" prefWidth="30.0">
+                  <Button fx:id="searchButton" mnemonicParsing="false" onAction="#searchIcon" prefHeight="26.0" prefWidth="30.0">
                      <HBox.margin>
                         <Insets right="5.0" top="25.0" />
                      </HBox.margin>
@@ -127,11 +127,20 @@
             <Insets left="25.0" right="25.0" />
          </HBox.margin>
          <children>
-            <Slider fx:id="volumeSlider" showTickMarks="true" value="100.0">
-               <VBox.margin>
-                  <Insets left="25.0" right="25.0" top="25.0" />
-               </VBox.margin>
-            </Slider>
+            <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <Slider fx:id="volumeSlider" prefWidth="200.0" showTickMarks="true" value="100.0">
+                     <HBox.margin>
+                        <Insets top="30.0" />
+                     </HBox.margin>
+                  </Slider>
+                  <Button fx:id="muteButton" mnemonicParsing="false">
+                     <HBox.margin>
+                        <Insets left="10.0" top="25.0" />
+                     </HBox.margin>
+                  </Button>
+               </children>
+            </HBox>
             <ImageView fx:id="songCover" fitHeight="250.0" fitWidth="250.0" pickOnBounds="true" preserveRatio="true">
                <VBox.margin>
                   <Insets left="25.0" top="75.0" />

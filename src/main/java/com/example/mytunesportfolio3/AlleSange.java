@@ -5,6 +5,8 @@ import javafx.collections.ObservableList;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.media.Media;
@@ -43,7 +45,12 @@ public class AlleSange {
         dialogVindue.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
 
         TextField alleSangeSøg = new TextField();
-        Button søgKnap = new Button("Søg");
+        Button søgKnap = new Button();
+        ImageView searchIkon = new ImageView(new Image(getClass().getResourceAsStream("/search-line.png")));
+        searchIkon.setFitWidth(16);
+        searchIkon.setFitHeight(16);
+        søgKnap.setGraphic(searchIkon);
+
         Button newSong = new Button("New");
         Button editSong = new Button("add to playlist");
         Button deleteSang = new Button("Delete");
@@ -141,7 +148,7 @@ public class AlleSange {
             Playlist p = valg.getValue();
             if (p != null) {
                 for (Sang s : sange) {
-                    Sang kopi = new Sang(s.getSongTitle(), s.getSongArtist(), s.getDurationSeconds(), s.getSongGenre(), s.getSongAlbum());
+                    Sang kopi = new Sang(s.getSongTitle(), s.getSongArtist(), s.getDurationSeconds());
                     kopi.setFil(s.getFil());
                     p.tilføjSongs(kopi);
                 }
