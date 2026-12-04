@@ -34,6 +34,9 @@ public class MediaControl {
     public Label songLabel;
 
     private ImageView coverView;
+    private Image fullVolume, mediumVolume, muteVolume;
+    private ImageView volumeIcon = new ImageView();
+    private double sidsteVolumen = 50;
 
     private List<File> songs = new ArrayList<>();
     private int songIndex = 0;
@@ -44,8 +47,18 @@ public class MediaControl {
 
     private Button volumeButton;
 
-    public void setVolumeButton (Button volumeButton) {
+    public void setVolumeButton(Button volumeButton) {
         this.volumeButton = volumeButton;
+        volumeButton.setGraphic(volumeIcon);
+
+        volumeButton.setOnAction(e -> {
+            if (volumeSlider.getValue() > 0) {
+                sidsteVolumen = volumeSlider.getValue();
+                volumeSlider.setValue(0);
+            } else {
+                volumeSlider.setValue(sidsteVolumen);
+            }
+        });
     }
 
     public MediaControl(Button playButton, Slider timeSlider, ProgressBar pb, Label playTime, Slider volumeSlider, Label songLabel) {
@@ -55,6 +68,11 @@ public class MediaControl {
         this.playTime = playTime;
         this.volumeSlider = volumeSlider;
         this.songLabel = songLabel;
+
+        fullVolume   = new Image(getClass().getResourceAsStream("/volume-up-line.png"), 16, 16, true, true);
+        mediumVolume = new Image(getClass().getResourceAsStream("/volume-down-line.png"), 16, 16, true, true);
+        muteVolume   = new Image(getClass().getResourceAsStream("/volume-mute-line.png"), 16, 16, true, true);
+        volumeIcon.setImage(fullVolume);
 
         playButton.setText(">");
 
@@ -75,37 +93,10 @@ public class MediaControl {
             }
         });
 
-        volumeSlider.valueProperty().addListener(new InvalidationListener() {
-            public void invalidated(Observable ov) {
-                if (volumeSlider.isValueChanging() && mp != null) {
-                    mp.setVolume(volumeSlider.getValue() / 100.0);
-                }
-            }
-        });
-
-        volumeSlider.valueProperty().addListener((obs, gammel, ny)-> {
-            if (mp == null) {
-                ImageView fullVolume = new ImageView(new Image(getClass().getResourceAsStream("/volume-up-line.png")));
-                fullVolume.setFitWidth(16);
-                fullVolume.setFitHeight(16);
-                volumeButton.setGraphic(fullVolume);
-            }
-            if (volumeSlider.getValue() >50) {
-                ImageView fullVolume = new ImageView(new Image(getClass().getResourceAsStream("/volume-up-line.png")));
-                fullVolume.setFitWidth(16);
-                fullVolume.setFitHeight(16);
-                volumeButton.setGraphic(fullVolume);
-            } else if (volumeSlider.getValue() < 50 && volumeSlider.getValue() >0) {
-                ImageView mediumVolume = new ImageView(new Image(getClass().getResourceAsStream("/volume-down-line.png")));
-                mediumVolume.setFitWidth(16);
-                mediumVolume.setFitHeight(16);
-                volumeButton.setGraphic(mediumVolume);
-            } else if (volumeSlider.getValue() == 0) {
-                ImageView muteVolume = new ImageView(new Image(getClass().getResourceAsStream("/volume-mute-line.png")));
-                muteVolume.setFitWidth(16);
-                muteVolume.setFitHeight(16);
-                volumeButton.setGraphic(muteVolume);
-            }
+        volumeSlider.valueProperty().addListener((obs, gammel, ny) -> {
+            double v = ny.doubleValue();
+            volumeIcon.setImage(v == 0 ? muteVolume : v < 50 ? mediumVolume : fullVolume);
+            if (mp != null) mp.setVolume(v / 100.0);
         });
     }
 

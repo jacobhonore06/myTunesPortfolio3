@@ -59,29 +59,22 @@ public class AlleSange {
         TableColumn<Sang, String> TitleColumn = new TableColumn<>("Title");
         TableColumn<Sang, String> ArtistColumn = new TableColumn<>("Artist");
         TableColumn<Sang, String> DurationColumn = new TableColumn<>("Duration");
-        //TableColumn<Sang, String> GenreColumn = new TableColumn<>("Genre");
-        //TableColumn<Sang, String> AlbumColumn = new TableColumn<>("Album");
 
-        //Tilføjet for at dialogvindue ser pænere ud --> udfylder bedre
         alleSange.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         alleSange.setPrefWidth(350);
 
         TitleColumn.setCellValueFactory(new PropertyValueFactory<>("songTitle"));
         ArtistColumn.setCellValueFactory(new PropertyValueFactory<>("songArtist"));
         DurationColumn.setCellValueFactory(new PropertyValueFactory<>("songDuration"));
-        //GenreColumn.setCellValueFactory(new PropertyValueFactory<>("songGenre"));
-        //AlbumColumn.setCellValueFactory(new PropertyValueFactory<>("songAlbum"));
 
-        alleSange.getColumns().addAll(TitleColumn, ArtistColumn, DurationColumn/*, GenreColumn, AlbumColumn*/);
+        alleSange.getColumns().addAll(TitleColumn, ArtistColumn, DurationColumn);
 
         alleSange.setItems(sangeListe);
 
         alleSange.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
 
         deleteSang.setOnAction(event -> {
-            Alert alert = new Alert(Alert.AlertType.WARNING,
-                    "You cant undo this decision, do you understand that?!?",
-                    ButtonType.YES, ButtonType.CANCEL);
+            Alert alert = new Alert(Alert.AlertType.WARNING, "You cant undo this decision, do you understand that?!?", ButtonType.YES, ButtonType.CANCEL);
             event.consume();
 
             Optional<ButtonType> svar = alert.showAndWait();
@@ -91,7 +84,8 @@ public class AlleSange {
                     sangeListe.remove(alleSange.getSelectionModel().getSelectedIndex());
 
                 } catch (IndexOutOfBoundsException e) {
-                    System.out.println("listen er tom");
+                    Alert alarm = new Alert(Alert.AlertType.ERROR,"Listen er tom!", ButtonType.OK);
+                    alarm.showAndWait();
                 }
             }
         });
@@ -238,7 +232,8 @@ public class AlleSange {
                 });
 
             } catch (NumberFormatException e) {
-                System.out.println("der gik noget galt");
+                Alert alarm = new Alert(Alert.AlertType.ERROR,"Der gik noget galt!", ButtonType.OK);
+                alarm.showAndWait();
             }
         }
     }
