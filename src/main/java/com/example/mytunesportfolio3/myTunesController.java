@@ -137,7 +137,8 @@ public class myTunesController {
 
         ObservableList<Playlist> finde = FXCollections.observableArrayList();
         for (Playlist p : observablePlaylist) {
-            if (p.getName().toLowerCase().contains(search)) {
+            String title = p.getName().toLowerCase();
+            if (title.startsWith(search) || title.contains(" " + search)) {
                 finde.add(p);
             }
         }

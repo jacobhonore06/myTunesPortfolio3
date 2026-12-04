@@ -26,7 +26,5 @@ public class Main extends Application {
         myTunesController mtc =fxmlLoader.getController();
         mtc.skrivObjekter();
         System.out.println("Tak for i dag");
-
-        //hvis nok tid slider og musikvisuliser
     }
 }
