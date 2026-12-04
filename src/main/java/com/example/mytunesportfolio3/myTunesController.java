@@ -249,6 +249,43 @@ public class myTunesController {
         File[] files = new File("/Users/jacobhonore/Library/CloudStorage/OneDrive-SyddanskErhvervsakademi 2/SCO1/Java/JavaFX/musik").listFiles((d, n) -> n.endsWith(".mp3") || n.endsWith(".wav"));
         mediaControl.setSongs(new ArrayList<>(Arrays.asList(files)));
 
+        //nyt dobbeltklik på sang i playlist
+        songsOnPlaylist.setOnMouseClicked(e -> {
+            if (e.getClickCount() != 2) return; //Gør at det skal være dobbeltklik = den reagere ikke på enkelt klik
+
+            Sang valgtSang = songsOnPlaylist.getSelectionModel().getSelectedItem();
+
+            if (valgtSang == null) return; //Er der ikke valgt en sang, så stopper vi
+
+            ArrayList<File> sangeKø = new ArrayList<>();
+            int start = 0; //startplacering i den kø der er skabt ved hjælp af arraylist
+
+            //Løber igennem alle sange på playlisten
+            for (Sang s : songsOnPlaylist.getItems()) {
+                if (s == valgtSang) start = sangeKø.size(); //Den sang vi dobbeltklikkede på -> husker hvilken plads den får i listen + size er pladsen den får lige inden vi tilføjer den
+
+                sangeKø.add(new File(java.net.URI.create(s.getFil())));
+            }
+            playingSong.setText(mediaControl.playFrom(sangeKø, start));
+        });
+
+        playlists.setOnMouseClicked(e -> {
+            if (e.getClickCount() != 2) return; //Gør at det skal være dobbeltklik = den reagere ikke på enkelt klik
+
+            Playlist valgtPlaylist = playlists.getSelectionModel().getSelectedItem();
+
+            if (valgtPlaylist == null) return; //Er der ikke valgt en sang, så stopper vi
+
+            ArrayList<File> sangeKø = new ArrayList<>();
+
+            //Løber igennem alle sange på playlisten
+            for (Sang s : valgtPlaylist.getSangeListe()) {
+                sangeKø.add(new File(java.net.URI.create(s.getFil())));
+            }
+            if (sangeKø.isEmpty()) return;
+            playingSong.setText(mediaControl.playFrom(sangeKø, 0));
+        });
+
         File fil = new File("mytunesfil.txt");
         if (fil.exists()) {
             try {
@@ -263,9 +300,14 @@ public class myTunesController {
         FileOutputStream fileOutputStream = new FileOutputStream("mytunesfil.txt");
         ObjectOutputStream objectOutputStream = new ObjectOutputStream(fileOutputStream);
         objectOutputStream.writeInt(observablePlaylist.size());
+        objectOutputStream.writeInt(alleSange.sangeListe.size());
 
         for (Playlist k : observablePlaylist) {
             objectOutputStream.writeObject(k);
+        }
+
+        for (Sang s : alleSange.sangeListe) {
+            objectOutputStream.writeObject(s);
         }
 
         System.out.println("Der er udskrevet "+observablePlaylist.size()+" poster.\n");
@@ -278,13 +320,21 @@ public class myTunesController {
         ObjectInputStream objectInputStream = new ObjectInputStream(fileInputStream);
         System.out.println("Playlister læses ind:");
         int antal = objectInputStream.readInt();
+        int antalSange = objectInputStream.readInt();
 
         observablePlaylist.clear();
+        alleSange.sangeListe.clear();
 
         for (int i = 0; i < antal; ++i) {
             Playlist k = (Playlist) objectInputStream.readObject();
             observablePlaylist.add(k);
             System.out.println(k);
+        }
+
+        for (int i = 0; i < antalSange; ++i) {
+            Sang s = (Sang) objectInputStream.readObject();
+            alleSange.sangeListe.add(s);
+            System.out.println(s.getSongTitle());
         }
 
         System.out.println("Der er indlæst " + antal + " poster.\n");

@@ -214,6 +214,15 @@ public class MediaControl {
         return name;
     }
 
+    //ny metode
+    public String playFrom (List<File> filer, int index) {
+        this.songs = filer;
+        this.songIndex = index;
+        String name = loadSong();
+        mp.setAutoPlay(true);
+        return name;
+    }
+
     protected void updateValues() {
         if (playTime != null && timeSlider != null && volumeSlider != null) {
             Platform.runLater(new Runnable() {
