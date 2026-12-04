@@ -36,39 +36,6 @@ public class AlleSange {
         this.playlister = playlister;
     }
 
-    public void indlaesMappe(String mappeSti) {
-
-        File mappe = new File(mappeSti);
-        File[] filer = mappe.listFiles(
-                (m, navn) -> navn.toLowerCase().endsWith(".mp3")
-                        || navn.toLowerCase().endsWith(".wav"));
-
-        if (filer == null) {
-            System.out.println("Mappen findes ikke: " + mappeSti);
-            return;
-        }
-
-        for (File fil : filer) {
-            String titel = fil.getName().replaceFirst("\\.[^.]+$", "");
-            Sang sang = new Sang(titel, "Ukendt", 0, "Ukendt", "Ukendt");
-            sang.setFil(fil.toURI().toString());
-            sangeListe.add(sang);
-
-
-            MediaPlayer mp = new MediaPlayer(new Media(sang.getFil()));
-            players.add(mp);
-            mp.setOnReady(() -> {
-                sang.setSongDuration((int) mp.getMedia().getDuration().toSeconds());
-                //sangeListe.set(sangeListe.indexOf(sang), sang);
-                int i = sangeListe.indexOf(sang);
-                if (i >= 0) {
-                    sangeListe.set(i, sang);
-                }
-
-            });
-        }
-    }
-
     public void opretDialog() {
         Dialog<ButtonType> dialogVindue = new Dialog<>();
         dialogVindue.setTitle("Alle sange");
@@ -195,17 +162,11 @@ public class AlleSange {
 
         Label labelSong = new Label("Sang: ");
         TextField song = new TextField();
-        HBox h1 = new HBox(5, labelSong, song);
+        HBox h2 = new HBox(5, labelSong, song);
 
         Label labelArtist = new Label("Artist: ");
         TextField artist = new TextField();
-        HBox h2 = new HBox(5, labelArtist, artist);
-
-        Label labelCategory = new Label("Category: ");
-        ComboBox<String> categoryBoks = new ComboBox<>();
-        categoryBoks.getItems().addAll("Pop", "Klassik", "Techno", "Rock");
-        categoryBoks.setPromptText("Vælg genre");
-        HBox h3 = new HBox(5, labelCategory, categoryBoks);
+        HBox h3 = new HBox(5, labelArtist, artist);
 
         Label labelTid = new Label("Tid: ");
         Label tidInfo = new Label("bliver taget automatisk");
@@ -238,9 +199,9 @@ public class AlleSange {
 
             }
         });
-        HBox h5 = new HBox(5, labelFile, fileName, addSong);
+        HBox h1 = new HBox(5, labelFile, fileName, addSong);
 
-        newSongDialog.getDialogPane().setContent(new VBox(10, h1, h2, h3, h4, h5));
+        newSongDialog.getDialogPane().setContent(new VBox(10, h1, h2, h3, h4));
 
         Optional<ButtonType> knap = newSongDialog.showAndWait();
 
@@ -248,15 +209,14 @@ public class AlleSange {
             try {
                 String titel = song.getText();
                 String kunstner = artist.getText();
-                String kategorie = categoryBoks.getValue();
                 String filen = fileName.getText();
 
-                if (titel.isEmpty() || kunstner.isEmpty() || kategorie == null || filen.isEmpty()) {
+                if (titel.isEmpty() || kunstner.isEmpty() || filen.isEmpty()) {
                     System.out.println("Du skal udfylde alt");
                     return;
                 }
 
-                Sang s = new Sang(song.getText(), artist.getText(), 0, categoryBoks.getValue(), fileName.getText());
+                Sang s = new Sang(song.getText(), artist.getText(), 0);
                 s.setFil(valgt.toURI().toString()); //Gemmer filens placering
                 sangeListe.add(s);
 
