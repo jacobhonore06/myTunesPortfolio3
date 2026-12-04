@@ -28,7 +28,7 @@ public class AlleSange {
     private ObservableList<Playlist> playlister;
     private myTunesController controller;
 
-    public AlleSange (myTunesController controller) {
+    public AlleSange(myTunesController controller) {
         this.controller = controller;
     }
 
@@ -59,7 +59,11 @@ public class AlleSange {
             players.add(mp);
             mp.setOnReady(() -> {
                 sang.setSongDuration((int) mp.getMedia().getDuration().toSeconds());
-                sangeListe.set(sangeListe.indexOf(sang), sang);
+                //sangeListe.set(sangeListe.indexOf(sang), sang);
+                int i = sangeListe.indexOf(sang);
+                if (i >= 0) {
+                    sangeListe.set(i, sang);
+                }
 
             });
         }
@@ -81,16 +85,20 @@ public class AlleSange {
         TableColumn<Sang, String> TitleColumn = new TableColumn<>("Title");
         TableColumn<Sang, String> ArtistColumn = new TableColumn<>("Artist");
         TableColumn<Sang, String> DurationColumn = new TableColumn<>("Duration");
-        TableColumn<Sang, String> GenreColumn = new TableColumn<>("Genre");
-        TableColumn<Sang, String> AlbumColumn = new TableColumn<>("Album");
+        //TableColumn<Sang, String> GenreColumn = new TableColumn<>("Genre");
+        //TableColumn<Sang, String> AlbumColumn = new TableColumn<>("Album");
+
+        //Tilføjet for at dialogvindue ser pænere ud --> udfylder bedre
+        alleSange.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        alleSange.setPrefWidth(350);
 
         TitleColumn.setCellValueFactory(new PropertyValueFactory<>("songTitle"));
         ArtistColumn.setCellValueFactory(new PropertyValueFactory<>("songArtist"));
         DurationColumn.setCellValueFactory(new PropertyValueFactory<>("songDuration"));
-        GenreColumn.setCellValueFactory(new PropertyValueFactory<>("songGenre"));
-        AlbumColumn.setCellValueFactory(new PropertyValueFactory<>("songAlbum"));
+        //GenreColumn.setCellValueFactory(new PropertyValueFactory<>("songGenre"));
+        //AlbumColumn.setCellValueFactory(new PropertyValueFactory<>("songAlbum"));
 
-        alleSange.getColumns().addAll(TitleColumn, ArtistColumn, DurationColumn, GenreColumn, AlbumColumn);
+        alleSange.getColumns().addAll(TitleColumn, ArtistColumn, DurationColumn/*, GenreColumn, AlbumColumn*/);
 
         alleSange.setItems(sangeListe);
 
@@ -107,8 +115,7 @@ public class AlleSange {
             if (svar.isPresent() && svar.get() == ButtonType.YES) {
                 try {
                     sangeListe.remove(alleSange.getSelectionModel().getSelectedIndex());
-                }
-                catch (IndexOutOfBoundsException e) {
+                } catch (IndexOutOfBoundsException e) {
                     System.out.println("listen er tom");
                 }
             }
@@ -123,6 +130,22 @@ public class AlleSange {
             ArrayList<Sang> valgteSange = new ArrayList<>(alleSange.getSelectionModel().getSelectedItems());
             if (valgteSange.isEmpty()) return;
             addSongDialog(valgteSange);
+        });
+
+        søgKnap.setOnAction(event -> {
+            String search = alleSangeSøg.getText().trim().toLowerCase();
+            if (search.isEmpty()) {
+                alleSange.setItems(sangeListe);
+                return;
+            }
+            ObservableList<Sang> finde = FXCollections.observableArrayList();
+            for (Sang s : sangeListe) {
+                String titel = s.getSongTitle().toLowerCase();
+                if (titel.startsWith(search) || titel.contains(" " + search)) {
+                    finde.add(s);
+                }
+            }
+            alleSange.setItems(finde);
         });
 
         HBox hBox = new HBox(10, alleSangeSøg, søgKnap);
@@ -160,7 +183,8 @@ public class AlleSange {
     }
 
     private File valgt;
-    public void newSongDialog () {
+
+    public void newSongDialog() {
         Dialog<ButtonType> newSongDialog = new Dialog<>();
         newSongDialog.setTitle("New song");
         newSongDialog.setHeaderText("New song");
@@ -200,6 +224,15 @@ public class AlleSange {
                 valgt = fil;
                 addSong.setText(fil.getName());
                 fileName.setText(fil.getName());
+                song.setText(fil.getName().replaceFirst("\\.[^.]+$", ""));
+                artist.setText("");
+
+                for (Sang s : sangeListe) { //løber sangeliste igennem
+                    if (fil.toURI().toString().equals(s.getFil())) { //hvis filens uri matcher filen så sætter den artist selv
+                        artist.setText(s.getSongArtist());
+                    }
+                }
+
             }
         });
         HBox h5 = new HBox(5, labelFile, fileName, addSong);
@@ -221,6 +254,7 @@ public class AlleSange {
                 }
 
                 Sang s = new Sang(song.getText(), artist.getText(), 0, categoryBoks.getValue(), fileName.getText());
+                s.setFil(valgt.toURI().toString()); //Gemmer filens placering
                 sangeListe.add(s);
 
             } catch (NumberFormatException e) {
