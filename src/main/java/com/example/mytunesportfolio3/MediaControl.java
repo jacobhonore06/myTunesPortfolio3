@@ -35,16 +35,12 @@ public class MediaControl {
     private Slider volumeSlider;
     public Label songLabel;
 
-    private Label albumLabel;
-    private Label genreLabel;
     private ImageView coverView;
 
     private List<File> songs = new ArrayList<>();
     private int songIndex = 0;
 
-    public void setInfoControls(/*Label albumLabel, Label genreLabel,*/ ImageView coverView) {
-        this.albumLabel = albumLabel;
-        this.genreLabel = genreLabel;
+    public void setInfoControls(ImageView coverView) {
         this.coverView = coverView;
     }
 
@@ -101,7 +97,7 @@ public class MediaControl {
                 updateValues();
             }
         });
-//
+
         mp.setOnPlaying(new Runnable() {
             public void run() {
                 if (stopRequested) {
@@ -118,7 +114,7 @@ public class MediaControl {
                 playButton.setText(">");
             }
         });
-//
+
         mp.setOnReady(new Runnable() {
             public void run() {
                 duration = mp.getMedia().getDuration();
@@ -144,9 +140,6 @@ public class MediaControl {
     }
 
     private void readMetadata(Media media) {
-        // ryd gammel info fra forrige sang
-        if (albumLabel != null) albumLabel.setText("");
-        if (genreLabel != null) genreLabel.setText("");
         if (coverView != null) coverView.setImage(null);
 
         media.getMetadata().addListener((MapChangeListener<String, Object>) change -> {
@@ -154,19 +147,15 @@ public class MediaControl {
                 showMetadata(change.getKey(), change.getValueAdded());
             }
         });
-
-        // hvis noget allerede er læst
         media.getMetadata().forEach(this::showMetadata);
     }
 
     private void showMetadata(String key, Object value) {
         Platform.runLater(() -> {
-            if (key.equals("album") && albumLabel != null) albumLabel.setText(value.toString());
-            if (key.equals("genre") && genreLabel != null) genreLabel.setText(value.toString());
             if (key.equals("image") && coverView != null) coverView.setImage((Image) value);
         });
     }
-//
+
     public void setSongs(List<File> songs) {
         this.songs = songs;
     }
@@ -183,7 +172,7 @@ public class MediaControl {
         if (status == Status.UNKNOWN || status == Status.HALTED) {
             return songs.get(songIndex).getName().replaceFirst("\\.[^.]+$", "");
         }
-//
+
         if (status == Status.PAUSED
                 || status == Status.READY
                 || status == Status.STOPPED) {
@@ -214,7 +203,6 @@ public class MediaControl {
         return name;
     }
 
-    //ny metode
     public String playFrom (List<File> filer, int index) {
         this.songs = filer;
         this.songIndex = index;

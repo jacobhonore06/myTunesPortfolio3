@@ -8,17 +8,13 @@ public class Sang implements Serializable {
     private String songTitle;
     private String songArtist;
     private int songDuration;
-    private String songGenre;
-    private String songAlbum;
     private String fil;
     private int number;
 
-    public Sang (String songTitle1, String songArtist1, int songDuration1, String songGenre1, String songAlbum1) {
+    public Sang (String songTitle1, String songArtist1, int songDuration1) {
         this.songTitle = songTitle1;
         this.songArtist = songArtist1;
         this.songDuration = songDuration1;
-        this.songGenre = songGenre1;
-        this.songAlbum = songAlbum1;
         this.number = number;
     }
 
@@ -48,20 +44,6 @@ public class Sang implements Serializable {
 
     public int getDurationSeconds() {
         return songDuration;
-    }
-
-    public String getSongGenre () {
-        return songGenre;
-    }
-    public void setSongGenre (String sg) {
-        this.songGenre = sg;
-    }
-
-    public String getSongAlbum () {
-        return songAlbum;
-    }
-    public void setSongAlbum (String s) {
-        this.songAlbum = s;
     }
 
     public String getFil() {
