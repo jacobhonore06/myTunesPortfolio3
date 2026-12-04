@@ -115,6 +115,7 @@ public class AlleSange {
             if (svar.isPresent() && svar.get() == ButtonType.YES) {
                 try {
                     sangeListe.remove(alleSange.getSelectionModel().getSelectedIndex());
+
                 } catch (IndexOutOfBoundsException e) {
                     System.out.println("listen er tom");
                 }
@@ -173,7 +174,9 @@ public class AlleSange {
             Playlist p = valg.getValue();
             if (p != null) {
                 for (Sang s : sange) {
-                    p.tilføjSongs(s);
+                    Sang kopi = new Sang(s.getSongTitle(), s.getSongArtist(), s.getDurationSeconds(), s.getSongGenre(), s.getSongAlbum());
+                    kopi.setFil(s.getFil());
+                    p.tilføjSongs(kopi);
                 }
                 controller.updateSongNumber(p.getSangeListe());
                 controller.playlists.refresh();
@@ -256,6 +259,16 @@ public class AlleSange {
                 Sang s = new Sang(song.getText(), artist.getText(), 0, categoryBoks.getValue(), fileName.getText());
                 s.setFil(valgt.toURI().toString()); //Gemmer filens placering
                 sangeListe.add(s);
+
+                MediaPlayer mp = new MediaPlayer(new Media(s.getFil()));
+                players.add(mp);
+                mp.setOnReady(() -> {
+                    s.setSongDuration((int) mp.getMedia().getDuration().toSeconds());
+                    int i = sangeListe.indexOf(s);
+                    if (i >= 0) {
+                        sangeListe.set(i, s);
+                    }
+                });
 
             } catch (NumberFormatException e) {
                 System.out.println("der gik noget galt");
