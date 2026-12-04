@@ -6,13 +6,11 @@ import javafx.beans.Observable;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.MapChangeListener;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ProgressBar;
-import javafx.scene.control.Slider;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.media.Media;
+import javafx.scene.media.MediaException;
 import javafx.scene.media.MediaPlayer;
 import javafx.util.Duration;
 import javafx.scene.media.MediaPlayer.Status;
@@ -44,6 +42,12 @@ public class MediaControl {
         this.coverView = coverView;
     }
 
+    private Button volumeButton;
+
+    public void setVolumeButton (Button volumeButton) {
+        this.volumeButton = volumeButton;
+    }
+
     public MediaControl(Button playButton, Slider timeSlider, ProgressBar pb, Label playTime, Slider volumeSlider, Label songLabel) {
         this.playButton = playButton;
         this.timeSlider = timeSlider;
@@ -73,9 +77,34 @@ public class MediaControl {
 
         volumeSlider.valueProperty().addListener(new InvalidationListener() {
             public void invalidated(Observable ov) {
-                if (volumeSlider.isValueChanging()) {
+                if (volumeSlider.isValueChanging() && mp != null) {
                     mp.setVolume(volumeSlider.getValue() / 100.0);
                 }
+            }
+        });
+
+        volumeSlider.valueProperty().addListener((obs, gammel, ny)-> {
+            if (mp == null) {
+                ImageView fullVolume = new ImageView(new Image(getClass().getResourceAsStream("/volume-up-line.png")));
+                fullVolume.setFitWidth(16);
+                fullVolume.setFitHeight(16);
+                volumeButton.setGraphic(fullVolume);
+            }
+            if (volumeSlider.getValue() >50) {
+                ImageView fullVolume = new ImageView(new Image(getClass().getResourceAsStream("/volume-up-line.png")));
+                fullVolume.setFitWidth(16);
+                fullVolume.setFitHeight(16);
+                volumeButton.setGraphic(fullVolume);
+            } else if (volumeSlider.getValue() < 50 && volumeSlider.getValue() >0) {
+                ImageView mediumVolume = new ImageView(new Image(getClass().getResourceAsStream("/volume-down-line.png")));
+                mediumVolume.setFitWidth(16);
+                mediumVolume.setFitHeight(16);
+                volumeButton.setGraphic(mediumVolume);
+            } else if (volumeSlider.getValue() == 0) {
+                ImageView muteVolume = new ImageView(new Image(getClass().getResourceAsStream("/volume-mute-line.png")));
+                muteVolume.setFitWidth(16);
+                muteVolume.setFitHeight(16);
+                volumeButton.setGraphic(muteVolume);
             }
         });
     }
@@ -131,12 +160,20 @@ public class MediaControl {
     }
 
     private String loadSong() {
-        Media media = new Media(songs.get(songIndex).toURI().toString());
-        readMetadata(media);
-        setupPlayer(new MediaPlayer(media));
-        String name = songs.get(songIndex).getName().replaceFirst("\\.[^.]+$", "");
-        songLabel.setText(name);
-        return name;
+        try {
+            Media media = new Media(songs.get(songIndex).toURI().toString());
+            readMetadata(media);
+            setupPlayer(new MediaPlayer(media));
+            String name = songs.get(songIndex).getName().replaceFirst("\\.[^.]+$", "");
+            songLabel.setText(name);
+            return name;
+        } catch (MediaException ME) {
+            Alert mediaAlert = new Alert(Alert.AlertType.ERROR,
+                    "Kunne ikke afspille sangen. Filen er muligvis flyttet, slettet eller dens format understøttes ikke.",
+                    ButtonType.OK);
+            mediaAlert.showAndWait();
+            return "";
+        }
     }
 
     private void readMetadata(Media media) {

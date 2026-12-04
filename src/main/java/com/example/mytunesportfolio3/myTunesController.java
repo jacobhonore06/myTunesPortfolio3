@@ -6,14 +6,12 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
 
 import java.io.*;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Optional;
 
 
@@ -54,6 +52,10 @@ public class myTunesController {
 
     @FXML
     private Slider volumeSlider;
+
+    @FXML
+    private Button muteButton;
+    
 
     @FXML
     private ProgressBar pb;
@@ -98,7 +100,8 @@ public class myTunesController {
                 songsOnPlaylist.setItems(FXCollections.observableArrayList());
             }
             catch (IndexOutOfBoundsException e) {
-                System.out.println("listen er tom");
+                Alert deleteAlert = new Alert(Alert.AlertType.ERROR, "Listen er tom!", ButtonType.OK);
+                deleteAlert.showAndWait();
             }
             deletePlaylistDialog.close();
         });
@@ -126,6 +129,10 @@ public class myTunesController {
 
     @FXML
     private TextField filterSearch;
+
+    @FXML
+    private Button searchButton;
+
 
     @FXML //Lav i controller
     void searchIcon (ActionEvent event){
@@ -217,6 +224,11 @@ public class myTunesController {
     }
 
     public void initialize () {
+        ImageView searchIkon = new ImageView(new Image(getClass().getResourceAsStream("/search-line.png")));
+        searchIkon.setFitWidth(16);
+        searchIkon.setFitHeight(16);
+        searchButton.setGraphic(searchIkon);
+
         nameKolonne.setCellValueFactory(new PropertyValueFactory<Playlist, String>("name"));
         songsKolonne.setCellValueFactory(new PropertyValueFactory<Playlist, String>("songs"));
         timeKolonne.setCellValueFactory(new PropertyValueFactory<Playlist, String>("time"));
@@ -244,26 +256,31 @@ public class myTunesController {
         mediaControl.setInfoControls(songCover);
         mediaControl.songLabel = playingSong;
 
-
+        mediaControl.setVolumeButton(muteButton);
 
         //nyt dobbeltklik på sang i playlist
         songsOnPlaylist.setOnMouseClicked(e -> {
             if (e.getClickCount() != 2) return; //Gør at det skal være dobbeltklik = den reagere ikke på enkelt klik
-
             Sang valgtSang = songsOnPlaylist.getSelectionModel().getSelectedItem();
-
             if (valgtSang == null) return; //Er der ikke valgt en sang, så stopper vi
 
+            try {
             ArrayList<File> sangeKø = new ArrayList<>();
             int start = 0; //startplacering i den kø der er skabt ved hjælp af arraylist
 
             //Løber igennem alle sange på playlisten
             for (Sang s : songsOnPlaylist.getItems()) {
-                if (s == valgtSang) start = sangeKø.size(); //Den sang vi dobbeltklikkede på -> husker hvilken plads den får i listen + size er pladsen den får lige inden vi tilføjer den
+                if (s == valgtSang)
+                    start = sangeKø.size(); //Den sang vi dobbeltklikkede på -> husker hvilken plads den får i listen + size er pladsen den får lige inden vi tilføjer den
 
                 sangeKø.add(new File(java.net.URI.create(s.getFil())));
             }
-            playingSong.setText(mediaControl.playFrom(sangeKø, start));
+                playingSong.setText(mediaControl.playFrom(sangeKø, start));
+            } catch (IllegalArgumentException IAE){
+                Alert alert = new Alert(Alert.AlertType.ERROR,
+                        "Sangen kunne ikke afspilles. Filen er muligvis blevet flyttet eller slettet",
+                        ButtonType.OK);
+            }
         });
 
         playlists.setOnMouseClicked(e -> {
@@ -288,28 +305,34 @@ public class myTunesController {
             try {
                 læsObjekter();
             } catch (Exception e) {
-                e.printStackTrace();
+                Alert fileAlert = new Alert(Alert.AlertType.ERROR, "mytunesfil.txt not found!", ButtonType.OK);
+                fileAlert.showAndWait();
             }
         }
     }
 
     public void skrivObjekter() throws IOException {
-        FileOutputStream fileOutputStream = new FileOutputStream("mytunesfil.txt");
-        ObjectOutputStream objectOutputStream = new ObjectOutputStream(fileOutputStream);
-        objectOutputStream.writeInt(observablePlaylist.size());
-        objectOutputStream.writeInt(alleSange.sangeListe.size());
+        try {
+            FileOutputStream fileOutputStream = new FileOutputStream("mytunesfil.txt");
+            ObjectOutputStream objectOutputStream = new ObjectOutputStream(fileOutputStream);
+            objectOutputStream.writeInt(observablePlaylist.size());
+            objectOutputStream.writeInt(alleSange.sangeListe.size());
 
-        for (Playlist k : observablePlaylist) {
-            objectOutputStream.writeObject(k);
+            for (Playlist k : observablePlaylist) {
+                objectOutputStream.writeObject(k);
+            }
+
+            for (Sang s : alleSange.sangeListe) {
+                objectOutputStream.writeObject(s);
+            }
+
+            System.out.println("Der er udskrevet " + observablePlaylist.size() + " poster.\n");
+            objectOutputStream.flush();
+            objectOutputStream.close();
+        } catch (IOException IOE) {
+            Alert gemAlert = new Alert(Alert.AlertType.ERROR, "Dine playlister kunne ikke gemmes!", ButtonType.OK);
+            gemAlert.showAndWait();
         }
-
-        for (Sang s : alleSange.sangeListe) {
-            objectOutputStream.writeObject(s);
-        }
-
-        System.out.println("Der er udskrevet "+observablePlaylist.size()+" poster.\n");
-        objectOutputStream.flush();
-        objectOutputStream.close();
     }
 
     public void læsObjekter() throws IOException, ClassNotFoundException {
