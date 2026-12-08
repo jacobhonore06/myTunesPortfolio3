@@ -28,3 +28,5 @@ public class Main extends Application {
         System.out.println("Tak for i dag");
     }
 }
+
+//min git hader mig
