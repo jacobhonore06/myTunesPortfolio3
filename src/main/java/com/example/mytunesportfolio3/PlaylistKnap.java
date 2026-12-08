@@ -9,6 +9,10 @@ import javafx.scene.layout.VBox;
 import java.io.File;
 import java.util.Optional;
 
+/*
+Denne klasse indeholder dialogvinduer til at redigere en playliste og oprette en ny playlist.
+ */
+
 public class PlaylistKnap {
 
     private ObservableList<Playlist> liste;

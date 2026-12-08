@@ -6,6 +6,11 @@ import javafx.collections.ObservableList;
 import java.io.Serializable;
 import java.util.ArrayList;
 
+/*
+Denne klasse indeholder information omkring hvad en playlist skal indeholde herunder getters/setters til at få
+og give informationer, duration og andet til playlisten.
+ */
+
 public class Playlist implements Serializable {
     private static final long serialVersionUID = 2L;
 

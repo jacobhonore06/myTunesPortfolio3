@@ -18,6 +18,11 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
+/*
+Denne klasse indeholder alt der bruges til at oprette og lave en mediacontrol. Det er
+den der gør at man kan spille sange, play/pause, progressbar med mere.
+ */
+
 public class MediaControl {
 
     private MediaPlayer mp;

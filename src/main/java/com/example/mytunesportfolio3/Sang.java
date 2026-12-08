@@ -2,6 +2,11 @@ package com.example.mytunesportfolio3;
 
 import java.io.Serializable;
 
+/*
+Denne klasse indeholder informationer som de forskellige sange skal indeholder herunder
+titel, artist, duration og andet.
+ */
+
 public class Sang implements Serializable {
     private static final long serialVersionUID = 1L;
 
