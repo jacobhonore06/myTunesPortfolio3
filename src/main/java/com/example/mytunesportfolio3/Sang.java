@@ -52,6 +52,10 @@ public class Sang implements Serializable {
         this.fil = f;
     }
 
+    public int getNumber() {
+        return number;
+    }
+
     public void setNumber (int number) {
         this.number = number;
     }
