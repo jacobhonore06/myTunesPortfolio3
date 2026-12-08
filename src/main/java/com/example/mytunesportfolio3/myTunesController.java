@@ -36,12 +36,6 @@ public class myTunesController {
     private ImageView songCover;
 
     @FXML
-    private Slider volumeSlider;
-
-    @FXML
-    private Button muteButton;
-
-    @FXML
     private ProgressBar pb;
 
     @FXML
@@ -68,11 +62,17 @@ public class myTunesController {
         playingSong.setText(mediaControl.back());
     }
 
+
+    @FXML
+    private Slider volumeSlider;
+
+    @FXML
+    private Button muteButton;
+
     @FXML
     void muteknapp(ActionEvent event) {
 
     }
-
 
 
     @FXML
@@ -225,7 +225,6 @@ public class myTunesController {
     }
 
 
-
     public void initialize () {
         ImageView searchIkon = new ImageView(new Image(getClass().getResourceAsStream("/search-line.png")));
         searchIkon.setFitWidth(16);
@@ -311,7 +310,6 @@ public class myTunesController {
             }
         }
     }
-
 
 
     public void skrivObjekter() throws IOException {
