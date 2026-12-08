@@ -55,7 +55,7 @@ public class PlaylistKnap {
         newPlaylistDialog.setHeaderText("New playlist");
         newPlaylistDialog.getDialogPane().getButtonTypes().addAll(ButtonType.APPLY, ButtonType.CLOSE);
 
-        Label playlistLabel = new Label("Playlistnavn:");
+        Label playlistLabel = new Label("Playlistname:");
         Label info = new Label("Add songs to playlist in all songs");
         TextField playlistName = new TextField();
 

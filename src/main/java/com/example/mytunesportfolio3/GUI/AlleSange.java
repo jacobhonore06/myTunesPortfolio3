@@ -46,8 +46,8 @@ public class AlleSange {
 
     public void opretDialog() {
         Dialog<ButtonType> dialogVindue = new Dialog<>();
-        dialogVindue.setTitle("Alle sange");
-        dialogVindue.setHeaderText("Alle sange");
+        dialogVindue.setTitle("All songs");
+        dialogVindue.setHeaderText("All songs");
         dialogVindue.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
 
         TextField alleSangeSøg = new TextField();
