@@ -26,15 +26,9 @@ public class Sang implements Serializable {
     public String getSongTitle() {
         return songTitle;
     }
-    public void setSongTitle (String st) {
-        this.songTitle = st;
-    }
 
     public String getSongArtist () {
         return songArtist;
-    }
-    public void setSongArtist (String sa) {
-        this.songArtist = sa;
     }
 
     public String getSongDuration () {
@@ -56,10 +50,6 @@ public class Sang implements Serializable {
     }
     public void setFil(String f) {
         this.fil = f;
-    }
-
-    public int getNumber () {
-        return number;
     }
 
     public void setNumber (int number) {

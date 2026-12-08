@@ -39,20 +39,12 @@ public class Playlist implements Serializable {
     public void tilføjSongs(Sang s) {
         getSangeListe().add(s);
     }
-    public void tilføjSange(Sang sang) {sange.add(sang);}
 
     public String getName () {
         return name;
     }
     public void setName (String n) {
         this.name = n;
-    }
-
-    public String getSongs () {
-        return String.valueOf(sange.size());
-    }
-    public void setSongs (int s) {
-        this.songs = s;
     }
 
     public String getTime () {
@@ -64,9 +56,6 @@ public class Playlist implements Serializable {
         int minutter = (total % 3600) / 60;
         int sekunder = total % 60;
         return String.format("%d:%02d:%02d", timer, minutter, sekunder);
-    }
-    public void setTime (int t) {
-        this.time = t;
     }
 
     @Override
