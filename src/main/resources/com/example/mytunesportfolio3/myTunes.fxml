@@ -134,7 +134,7 @@
                         <Insets top="30.0" />
                      </HBox.margin>
                   </Slider>
-                  <Button fx:id="muteButton" mnemonicParsing="false">
+                  <Button fx:id="muteButton" mnemonicParsing="false" onAction="#muteknapp">
                      <HBox.margin>
                         <Insets left="10.0" top="25.0" />
                      </HBox.margin>
