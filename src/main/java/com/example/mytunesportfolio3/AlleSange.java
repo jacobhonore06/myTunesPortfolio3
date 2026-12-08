@@ -1,6 +1,8 @@
 package com.example.mytunesportfolio3;
 
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
+import javafx.collections.MapChangeListener;
 import javafx.collections.ObservableList;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
@@ -29,6 +31,8 @@ public class AlleSange {
     private ArrayList<MediaPlayer> players = new ArrayList<>();
     private ObservableList<Playlist> playlister;
     private myTunesController controller;
+
+    private Media metaMedia;
 
     public AlleSange(myTunesController controller) {
         this.controller = controller;
@@ -190,13 +194,19 @@ public class AlleSange {
                 addSong.setText(fil.getName());
                 fileName.setText(fil.getName());
                 song.setText(fil.getName().replaceFirst("\\.[^.]+$", ""));
-                artist.setText("");
 
-                for (Sang s : sangeListe) { //løber sangeliste igennem
-                    if (fil.toURI().toString().equals(s.getFil())) { //hvis filens uri matcher filen så sætter den artist selv
+                for (Sang s : sangeListe) {
+                    if (fil.toURI().toString().equals(s.getFil())) {
                         artist.setText(s.getSongArtist());
                     }
                 }
+
+                metaMedia = new Media(fil.toURI().toString());
+                metaMedia.getMetadata().addListener((MapChangeListener<String, Object>) change -> {
+                    if (change.wasAdded() && change.getKey().equals("artist")) {
+                        Platform.runLater(() -> artist.setText(change.getValueAdded().toString()));
+                    }
+                });
 
             }
         });

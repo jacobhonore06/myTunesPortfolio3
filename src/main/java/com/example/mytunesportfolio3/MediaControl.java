@@ -101,7 +101,7 @@ public class MediaControl {
     }
 
     private void setupPlayer(final MediaPlayer mp) {
-        if (this.mp != null) {      // ryd op efter forrige sang
+        if (this.mp != null) {
             this.mp.stop();
             this.mp.dispose();
         }

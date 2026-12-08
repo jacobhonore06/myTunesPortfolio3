@@ -35,6 +35,24 @@ public class myTunesController {
     @FXML
     private ImageView songCover;
 
+    @FXML
+    private Slider volumeSlider;
+
+    @FXML
+    private Button muteButton;
+
+    @FXML
+    private ProgressBar pb;
+
+    @FXML
+    private Button playButton;
+
+    @FXML
+    private Label playTime;
+
+    @FXML
+    private Slider timeSlider;
+
     @FXML //Lav i controller?
     void nextSong(ActionEvent event) {
         playingSong.setText(mediaControl.next());
@@ -49,25 +67,6 @@ public class myTunesController {
     void songBack(ActionEvent event) {
         playingSong.setText(mediaControl.back());
     }
-
-    @FXML
-    private Slider volumeSlider;
-
-    @FXML
-    private Button muteButton;
-    
-
-    @FXML
-    private ProgressBar pb;
-
-    @FXML
-    private Button playButton;
-
-    @FXML
-    private Label playTime;
-
-    @FXML
-    private Slider timeSlider;
 
 
 
@@ -197,8 +196,6 @@ public class myTunesController {
         Playlist valgtPlaylist = playlists.getSelectionModel().getSelectedItem();
         Sang valgtSang = songsOnPlaylist.getSelectionModel().getSelectedItem();
 
-        
-
         if (valgtPlaylist == null || valgtSang == null) {
             return;
         }
@@ -260,18 +257,17 @@ public class myTunesController {
 
         //nyt dobbeltklik på sang i playlist
         songsOnPlaylist.setOnMouseClicked(e -> {
-            if (e.getClickCount() != 2) return; //Gør at det skal være dobbeltklik = den reagere ikke på enkelt klik
+            if (e.getClickCount() != 2) return;
             Sang valgtSang = songsOnPlaylist.getSelectionModel().getSelectedItem();
-            if (valgtSang == null) return; //Er der ikke valgt en sang, så stopper vi
+            if (valgtSang == null) return;
 
             try {
             ArrayList<File> sangeKø = new ArrayList<>();
-            int start = 0; //startplacering i den kø der er skabt ved hjælp af arraylist
+            int start = 0;
 
-            //Løber igennem alle sange på playlisten
             for (Sang s : songsOnPlaylist.getItems()) {
                 if (s == valgtSang)
-                    start = sangeKø.size(); //Den sang vi dobbeltklikkede på -> husker hvilken plads den får i listen + size er pladsen den får lige inden vi tilføjer den
+                    start = sangeKø.size();
 
                 sangeKø.add(new File(java.net.URI.create(s.getFil())));
             }
@@ -284,15 +280,14 @@ public class myTunesController {
         });
 
         playlists.setOnMouseClicked(e -> {
-            if (e.getClickCount() != 2) return; //Gør at det skal være dobbeltklik = den reagere ikke på enkelt klik
+            if (e.getClickCount() != 2) return;
 
             Playlist valgtPlaylist = playlists.getSelectionModel().getSelectedItem();
 
-            if (valgtPlaylist == null) return; //Er der ikke valgt en sang, så stopper vi
+            if (valgtPlaylist == null) return;
 
             ArrayList<File> sangeKø = new ArrayList<>();
 
-            //Løber igennem alle sange på playlisten
             for (Sang s : valgtPlaylist.getSangeListe()) {
                 sangeKø.add(new File(java.net.URI.create(s.getFil())));
             }
@@ -310,6 +305,8 @@ public class myTunesController {
             }
         }
     }
+
+
 
     public void skrivObjekter() throws IOException {
         try {

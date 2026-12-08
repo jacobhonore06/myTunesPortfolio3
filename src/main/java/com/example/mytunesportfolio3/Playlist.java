@@ -44,7 +44,6 @@ public class Playlist implements Serializable {
     }
 
     public String getSongs () {
-        //return String.valueOf(songs);
         return String.valueOf(sange.size());
     }
     public void setSongs (int s) {
@@ -52,7 +51,6 @@ public class Playlist implements Serializable {
     }
 
     public String getTime () {
-        //return String.valueOf(time);
         int total = 0;
         for (Sang s : sange) {
             total += s.getDurationSeconds();
@@ -71,4 +69,3 @@ public class Playlist implements Serializable {
         return getName();
     }
 }
-
