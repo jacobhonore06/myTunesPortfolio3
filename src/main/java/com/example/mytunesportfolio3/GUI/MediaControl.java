@@ -1,4 +1,4 @@
-package com.example.mytunesportfolio3;
+package com.example.mytunesportfolio3.GUI;
 
 import javafx.application.Platform;
 import javafx.beans.InvalidationListener;

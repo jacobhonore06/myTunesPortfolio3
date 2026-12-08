@@ -1,5 +1,6 @@
-package com.example.mytunesportfolio3;
+package com.example.mytunesportfolio3.GUI;
 
+import com.example.mytunesportfolio3.Logik.Playlist;
 import javafx.collections.ObservableList;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;

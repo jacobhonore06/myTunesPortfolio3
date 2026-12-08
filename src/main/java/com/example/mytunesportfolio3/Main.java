@@ -1,5 +1,6 @@
 package com.example.mytunesportfolio3;
 
+import com.example.mytunesportfolio3.GUI.myTunesController;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -23,11 +24,8 @@ public class Main extends Application {
 
     @Override
     public void stop() throws IOException {
-        myTunesController mtc =fxmlLoader.getController();
+        myTunesController mtc  =fxmlLoader.getController();
         mtc.skrivObjekter();
         System.out.println("Tak for i dag");
-        //hej
     }
 }
-
-//min git hader mig

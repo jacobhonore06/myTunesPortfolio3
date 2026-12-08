@@ -1,5 +1,8 @@
-package com.example.mytunesportfolio3;
+package com.example.mytunesportfolio3.GUI;
 
+import com.example.mytunesportfolio3.Data.LæsSkriv;
+import com.example.mytunesportfolio3.Logik.Playlist;
+import com.example.mytunesportfolio3.Logik.Sang;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -19,6 +22,7 @@ public class myTunesController {
 
     private AlleSange alleSange;
     private MediaControl mediaControl;
+    private LæsSkriv ls = new LæsSkriv();
 
     public ObservableList<Playlist> observablePlaylist = FXCollections.observableArrayList();
 
@@ -303,7 +307,7 @@ public class myTunesController {
         File fil = new File("mytunesfil.txt");
         if (fil.exists()) {
             try {
-                læsObjekter();
+                ls.læsObjekter(observablePlaylist, alleSange.sangeListe);
             } catch (Exception e) {
                 Alert fileAlert = new Alert(Alert.AlertType.ERROR, "mytunesfil.txt not found!", ButtonType.OK);
                 fileAlert.showAndWait();
@@ -311,54 +315,12 @@ public class myTunesController {
         }
     }
 
-
-    public void skrivObjekter() throws IOException {
+    public void skrivObjekter() {
         try {
-            FileOutputStream fileOutputStream = new FileOutputStream("mytunesfil.txt");
-            ObjectOutputStream objectOutputStream = new ObjectOutputStream(fileOutputStream);
-            objectOutputStream.writeInt(observablePlaylist.size());
-            objectOutputStream.writeInt(alleSange.sangeListe.size());
-
-            for (Playlist k : observablePlaylist) {
-                objectOutputStream.writeObject(k);
-            }
-
-            for (Sang s : alleSange.sangeListe) {
-                objectOutputStream.writeObject(s);
-            }
-
-            System.out.println("Der er udskrevet " + observablePlaylist.size() + " poster.\n");
-            objectOutputStream.flush();
-            objectOutputStream.close();
+            ls.skrivObjekter(observablePlaylist, alleSange.sangeListe);
         } catch (IOException IOE) {
             Alert gemAlert = new Alert(Alert.AlertType.ERROR, "Dine playlister kunne ikke gemmes!", ButtonType.OK);
             gemAlert.showAndWait();
         }
-    }
-
-    public void læsObjekter() throws IOException, ClassNotFoundException {
-        FileInputStream fileInputStream = new FileInputStream("mytunesfil.txt");
-        ObjectInputStream objectInputStream = new ObjectInputStream(fileInputStream);
-        System.out.println("Playlister læses ind:");
-        int antal = objectInputStream.readInt();
-        int antalSange = objectInputStream.readInt();
-
-        observablePlaylist.clear();
-        alleSange.sangeListe.clear();
-
-        for (int i = 0; i < antal; ++i) {
-            Playlist k = (Playlist) objectInputStream.readObject();
-            observablePlaylist.add(k);
-            System.out.println(k);
-        }
-
-        for (int i = 0; i < antalSange; ++i) {
-            Sang s = (Sang) objectInputStream.readObject();
-            alleSange.sangeListe.add(s);
-            System.out.println(s.getSongTitle());
-        }
-
-        System.out.println("Der er indlæst " + antal + " poster.\n");
-        objectInputStream.close();
     }
 }

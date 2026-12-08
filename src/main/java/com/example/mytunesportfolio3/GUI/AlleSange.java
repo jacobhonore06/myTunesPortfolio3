@@ -1,5 +1,7 @@
-package com.example.mytunesportfolio3;
+package com.example.mytunesportfolio3.GUI;
 
+import com.example.mytunesportfolio3.Logik.Playlist;
+import com.example.mytunesportfolio3.Logik.Sang;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.MapChangeListener;

@@ -1,4 +1,4 @@
-package com.example.mytunesportfolio3;
+package com.example.mytunesportfolio3.Logik;
 
 import java.io.Serializable;
 
