@@ -40,6 +40,10 @@ public class Playlist implements Serializable {
         getSangeListe().add(s);
     }
 
+    public String getSongs() {
+        return String.valueOf(sange.size());
+    }
+
     public String getName () {
         return name;
     }

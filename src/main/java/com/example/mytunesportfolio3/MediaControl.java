@@ -194,6 +194,9 @@ public class MediaControl {
     }
 
     public String playPause() {
+        if (songs.isEmpty()) {
+            return "";
+        }
         if (mp == null) {
             loadSong();
             mp.play();
@@ -221,6 +224,9 @@ public class MediaControl {
     }
 
     public String next() {
+        if (songs.isEmpty()) {
+            return "";
+        }
         songIndex++;
         if (songIndex >= songs.size()) songIndex = 0;
         String name = loadSong();
@@ -229,6 +235,9 @@ public class MediaControl {
     }
 
     public String back() {
+        if (songs.isEmpty()) {
+            return "";
+        }
         songIndex--;
         if (songIndex < 0) songIndex = songs.size() - 1;
         String name = loadSong();
