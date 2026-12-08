@@ -1,6 +1,6 @@
 package com.example.mytunesportfolio3.GUI;
 
-import com.example.mytunesportfolio3.Data.LæsSkriv;
+import com.example.mytunesportfolio3.Data.LæsSkrive;
 import com.example.mytunesportfolio3.Logik.Playlist;
 import com.example.mytunesportfolio3.Logik.Sang;
 import javafx.collections.FXCollections;
@@ -22,7 +22,7 @@ public class myTunesController {
 
     private AlleSange alleSange;
     private MediaControl mediaControl;
-    private LæsSkriv ls = new LæsSkriv();
+    private LæsSkrive ls = new LæsSkrive();
 
     public ObservableList<Playlist> observablePlaylist = FXCollections.observableArrayList();
 
