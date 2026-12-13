@@ -216,7 +216,9 @@ public class myTunesController {
 
         if (svar.isPresent() && svar.get() == ButtonType.YES) {
             valgtPlaylist.getSangeListe().remove(valgtSang);
+            
             updateSongNumber(valgtPlaylist.getSangeListe());
+
         }
     }
 

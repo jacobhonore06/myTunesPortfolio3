@@ -230,7 +230,7 @@ public class AlleSange {
                 }
 
                 Sang s = new Sang(song.getText(), artist.getText(), 0);
-                s.setFil(valgt.toURI().toString()); //Gemmer filens placering
+                s.setFil(valgt.toURI().toString());
                 sangeListe.add(s);
 
                 MediaPlayer mp = new MediaPlayer(new Media(s.getFil()));
@@ -243,7 +243,7 @@ public class AlleSange {
                     }
                 });
 
-            } catch (NumberFormatException e) {
+            } catch (NullPointerException e) {
                 Alert alarm = new Alert(Alert.AlertType.ERROR,"Der gik noget galt!", ButtonType.OK);
                 alarm.showAndWait();
             }
