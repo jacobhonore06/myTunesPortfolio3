@@ -287,6 +287,7 @@ public class myTunesController {
                 Alert alert = new Alert(Alert.AlertType.ERROR,
                         "Sangen kunne ikke afspilles. Filen er muligvis blevet flyttet eller slettet",
                         ButtonType.OK);
+                alert.showAndWait();
             }
         });
 
